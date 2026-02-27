@@ -13,4 +13,5 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(doctest)
 
+add_subdirectory(src)
 add_subdirectory(tests)

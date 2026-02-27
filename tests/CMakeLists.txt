@@ -1,7 +1,9 @@
-add_executable(tests test_main.cpp)
-
-target_include_directories(tests PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
+add_executable(tests
+    test_main.cpp
+    test_tensor.cpp
 )
 
-target_link_libraries(tests PRIVATE doctest::doctest)
+target_link_libraries(tests PRIVATE
+    infer_core
+    doctest::doctest
+)
