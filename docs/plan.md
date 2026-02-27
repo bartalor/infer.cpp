@@ -65,16 +65,12 @@ Bottom-up: primitives first, full model last.
 ## Open Design Decisions
 
 ### Tensor memory layout
-Two standard options:
-- **Row-major (C order):** last index varies fastest. Standard in C/C++ and PyTorch (by default).
-- **Column-major (Fortran order):** first index varies fastest. Standard in BLAS libraries.
-
-Decision affects how GEMM is written and how strides are computed. Row-major is the natural
-choice given the C++ context and PyTorch compatibility for benchmarking.
+**Decision: row-major (C order)** — last index varies fastest. Standard in C/C++ and PyTorch
+(by default). Simplifies GEMM implementation and benchmarking comparisons.
 
 ### Test harness
-- **Catch2:** mature, widely used, single-header option available — adds an external dependency.
-- **Hand-rolled assertions:** zero dependencies, full control — less ergonomic for larger test suites.
+**Decision: doctest v2.4.11** — single header, fastest compile times of the major C++ test frameworks,
+syntax nearly identical to Catch2. Fetched via CMake `FetchContent`.
 
 ---
 
